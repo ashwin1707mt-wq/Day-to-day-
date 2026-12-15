@@ -1,0 +1,8 @@
+{
+  "name": "EverydayHub",
+  "description": "Free all-in-one everyday utility platform in English and Tamil for Indian students, professionals, families, and small businesses.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
