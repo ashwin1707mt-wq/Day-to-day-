@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Download, RotateCcw } from 'lucide-react';
 import { useApp } from '@/src/context/AppContext';
 import { t, UI_TEXT } from '@/src/data/translations';
@@ -10,7 +10,7 @@ import { Input } from '@/src/components/ui/input';
 import { Label } from '@/src/components/ui/select';
 
 export default function ImageResizer() {
-  const { lang } = useApp();
+  const { lang, showToast } = useApp();
   const [file, setFile] = useState<File | null>(null);
   const [origW, setOrigW] = useState(0);
   const [origH, setOrigH] = useState(0);
@@ -18,6 +18,7 @@ export default function ImageResizer() {
   const [height, setHeight] = useState('600');
   const [lockRatio, setLockRatio] = useState(true);
   const [previewUrl, setPreviewUrl] = useState('');
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   const handleSelect = (files: File[]) => {
     const f = files[0];
@@ -25,12 +26,16 @@ export default function ImageResizer() {
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => {
+      imgRef.current = img;
       setFile(f);
       setOrigW(img.naturalWidth);
       setOrigH(img.naturalHeight);
       setWidth(String(img.naturalWidth));
       setHeight(String(img.naturalHeight));
-      setPreviewUrl(url);
+      setPreviewUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return url;
+      });
     };
     img.src = url;
   };
@@ -55,8 +60,7 @@ export default function ImageResizer() {
     if (!file || !previewUrl) return;
     const w = Math.max(1, parseInt(width, 10) || origW);
     const h = Math.max(1, parseInt(height, 10) || origH);
-    const img = new Image();
-    img.onload = () => {
+    const drawAndExport = (img: HTMLImageElement) => {
       const canvas = document.createElement('canvas');
       canvas.width = w;
       canvas.height = h;
@@ -64,11 +68,23 @@ export default function ImageResizer() {
       if (!ctx) return;
       ctx.drawImage(img, 0, 0, w, h);
       canvas.toBlob((blob) => {
-        if (!blob) return;
+        if (!blob) {
+          showToast(lang === 'ta' ? 'படத்தைச் சேமிக்க முடியவில்லை.' : 'Could not export image.', 'error');
+          return;
+        }
         const base = file.name.replace(/\.[^.]+$/, '');
         downloadBlob(blob, `${base}-${w}x${h}.png`);
+        showToast(lang === 'ta' ? 'படம் பதிவிறக்கத்திற்குத் தயார்!' : 'Resized image ready to download!', 'success');
       }, 'image/png');
     };
+
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      drawAndExport(imgRef.current);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => drawAndExport(img);
     img.src = previewUrl;
   };
 

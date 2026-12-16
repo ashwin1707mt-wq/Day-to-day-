@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Download, RotateCcw } from 'lucide-react';
 import { useApp } from '@/src/context/AppContext';
 import { t, UI_TEXT } from '@/src/data/translations';
@@ -13,18 +13,27 @@ export default function ImageFormatConverter() {
   const [file, setFile] = useState<File | null>(null);
   const [target, setTarget] = useState<'image/png' | 'image/jpeg' | 'image/webp'>('image/png');
   const [previewUrl, setPreviewUrl] = useState('');
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   const handleSelect = (files: File[]) => {
     const f = files[0];
     if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => {
+      imgRef.current = img;
+    };
+    img.src = url;
     setFile(f);
-    setPreviewUrl(URL.createObjectURL(f));
+    setPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return url;
+    });
   };
 
   const convertAndDownload = () => {
     if (!file || !previewUrl) return;
-    const img = new Image();
-    img.onload = () => {
+    const drawAndExport = (img: HTMLImageElement) => {
       const canvas = document.createElement('canvas');
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
@@ -37,16 +46,27 @@ export default function ImageFormatConverter() {
       ctx.drawImage(img, 0, 0);
       canvas.toBlob(
         (blob) => {
-          if (!blob) return;
+          if (!blob) {
+            showToast(lang === 'ta' ? 'படத்தை மாற்ற முடியவில்லை.' : 'Could not convert image.', 'error');
+            return;
+          }
           const ext = target === 'image/png' ? 'png' : target === 'image/webp' ? 'webp' : 'jpg';
           const base = file.name.replace(/\.[^.]+$/, '');
           downloadBlob(blob, `${base}.${ext}`);
-          showToast(lang === 'ta' ? 'படம் மாற்றப்பட்டது!' : 'Converted image downloaded!', 'success');
+          showToast(lang === 'ta' ? 'படம் மாற்றப்பட்டது!' : 'Converted image ready to download!', 'success');
         },
         target,
         0.92
       );
     };
+
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      drawAndExport(imgRef.current);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => drawAndExport(img);
     img.src = previewUrl;
   };
 

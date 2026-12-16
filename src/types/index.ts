@@ -1,25 +1,38 @@
 export type Language = 'en' | 'ta';
 
 export type CategoryId =
+  | 'daily-productivity'
+  | 'calculators-converters'
   | 'education'
-  | 'pdf'
+  | 'ai-smart'
   | 'image'
+  | 'pdf'
+  | 'text-writing'
   | 'finance'
-  | 'productivity'
-  | 'language'
-  | 'technology'
+  | 'developer'
   | 'travel'
-  | 'accessibility'
-  | 'daily';
+  | 'security'
+  | 'health'
+  | 'surveys';
+
+export type ToolAudience = 'general' | 'women' | 'men';
+
+export type ToolSortOption =
+  | 'featured'
+  | 'most-used'
+  | 'recently-added'
+  | 'alpha-asc'
+  | 'alpha-desc';
 
 export type AppPage =
   | { view: 'home' }
-  | { view: 'all-tools'; category?: CategoryId }
+  | { view: 'all-tools'; category?: CategoryId; audience?: ToolAudience }
   | { view: 'categories' }
   | { view: 'about' }
   | { view: 'privacy' }
   | { view: 'contact' }
-  | { view: 'tool'; toolId: string };
+  | { view: 'tool'; toolId: string }
+  | { view: 'survey'; surveyId: string };
 
 export interface BilingualText {
   en: string;
@@ -37,6 +50,7 @@ export interface CategoryMeta {
 export interface ToolMeta {
   id: string;
   category: CategoryId;
+  audience?: ToolAudience;
   name: BilingualText;
   description: BilingualText;
   instructions: BilingualText;
@@ -44,6 +58,7 @@ export interface ToolMeta {
   iconName: string;
   popular?: boolean;
   featured?: boolean;
+  addedOrder?: number;
 }
 
 export interface ToastMessage {

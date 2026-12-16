@@ -42,14 +42,22 @@ export const UI_TEXT = {
       ta: 'வகைகளைப் பார்க்க',
     },
     searchPlaceholder: {
-      en: 'Search 60+ tools in English or தமிழ் (e.g. Translator, EMI, PDF, தமிழ், GST, QR)...',
-      ta: 'கருவிகளைத் தேடுங்கள் (எ.கா. மொழிபெயர்ப்பி, குரல் உதவியாளர், EMI, PDF, QR)...',
+      en: 'Search 65 tools by name or problem (e.g. reduce image size, EMI, PDF, தமிழ், GST)...',
+      ta: '65 கருவிகளையும் பெயர் அல்லது தேவை மூலம் தேடுங்கள் (எ.கா. படம் சுருக்கு, EMI, PDF)...',
     },
   },
   sections: {
     popularTools: {
-      en: 'Most Popular Tools',
-      ta: 'மிகவும் பிரபலமான கருவிகள்',
+      en: 'Popular Everyday Tools',
+      ta: 'பிரபலமான அன்றாட கருவிகள்',
+    },
+    mostUsedTools: {
+      en: 'Most Used by You',
+      ta: 'நீங்கள் அதிகம் பயன்படுத்தியவை',
+    },
+    recentlyAddedTools: {
+      en: 'Recently Added Tools',
+      ta: 'புதிதாகச் சேர்க்கப்பட்ட கருவிகள்',
     },
     featuredTools: {
       en: 'Featured Tools',
@@ -64,7 +72,7 @@ export const UI_TEXT = {
       ta: 'உங்கள் விருப்பக் கருவிகள்',
     },
     browseCategories: {
-      en: 'Browse Categories',
+      en: 'Browse by Category',
       ta: 'வகைகளின் அடிப்படையில் தேர்ந்தெடுக்கவும்',
     },
     viewAll: {
@@ -74,6 +82,10 @@ export const UI_TEXT = {
     toolsCount: {
       en: 'tools',
       ta: 'கருவிகள்',
+    },
+    singleToolCount: {
+      en: 'tool',
+      ta: 'கருவி',
     },
     backToTools: {
       en: 'Back to All Tools',
@@ -92,12 +104,80 @@ export const UI_TEXT = {
       ta: 'பொருத்தமான கருவிகள் எதுவும் கிடைக்கவில்லை',
     },
     noResultsDesc: {
-      en: 'Try searching with a simpler word in English or Tamil, or browse all 10 categories below.',
-      ta: 'ஆங்கிலம் அல்லது தமிழில் வேறு எளிய சொல்லால் தேடவும், அல்லது கீழே உள்ள 10 வகைகளில் பார்க்கவும்.',
+      en: 'Try searching with a simpler word or user goal in English or Tamil, or pick a category.',
+      ta: 'ஆங்கிலம் அல்லது தமிழில் வேறு எளிய சொல்லால் தேடவும், அல்லது ஒரு வகையைத் தேர்ந்தெடுக்கவும்.',
     },
     clearSearch: {
       en: 'Clear Search',
       ta: 'தேடலை அழி',
+    },
+    clearFilters: {
+      en: 'Reset Filters',
+      ta: 'வடிகட்டிகளை மீட்டமை',
+    },
+    sortLabel: {
+      en: 'Sort by',
+      ta: 'வரிசைப்படுத்து',
+    },
+    sortFeatured: {
+      en: 'Featured & Recommended',
+      ta: 'பரிந்துரைக்கப்படுபவை',
+    },
+    sortMostUsed: {
+      en: 'Most Used (Your Usage)',
+      ta: 'அதிகம் பயன்படுத்தியவை',
+    },
+    sortRecentlyAdded: {
+      en: 'Recently Added',
+      ta: 'புதிதாகச் சேர்க்கப்பட்டவை',
+    },
+    sortAlphaAsc: {
+      en: 'Name (A – Z)',
+      ta: 'பெயர் (A – Z)',
+    },
+    sortAlphaDesc: {
+      en: 'Name (Z – A)',
+      ta: 'பெயர் (Z – A)',
+    },
+    audienceHeading: {
+      en: 'Tools by Gender & Audience',
+      ta: 'பாலினம் வாரியான கருவிகள்',
+    },
+    audienceSubtitle: {
+      en: 'Dedicated spaces for Women-specific, Men-specific, and universal everyday tools.',
+      ta: 'பெண்களுக்கானவை, ஆண்களுக்கானவை மற்றும் அனைவருக்கும் பொதுவான கருவிகள் தனித்தனியே.',
+    },
+    audienceAll: {
+      en: 'All Tools',
+      ta: 'அனைத்தும்',
+    },
+    audienceWomen: {
+      en: "Women's Tools",
+      ta: 'பெண்களுக்கான கருவிகள்',
+    },
+    audienceMen: {
+      en: "Men's Tools",
+      ta: 'ஆண்களுக்கான கருவிகள்',
+    },
+    audienceGeneral: {
+      en: 'For Everyone (General)',
+      ta: 'அனைவருக்கும் பொதுவானவை',
+    },
+    audienceWomenBadge: {
+      en: 'Women',
+      ta: 'பெண்கள்',
+    },
+    audienceMenBadge: {
+      en: 'Men',
+      ta: 'ஆண்கள்',
+    },
+    audienceMenEmptyTitle: {
+      en: "Men's Tools Space — Ready for Future Additions",
+      ta: 'ஆண்களுக்கான கருவிகள் பிரிவு — விரைவில் சேர்க்கப்படும்',
+    },
+    audienceMenEmptyDesc: {
+      en: 'There are no men-specific tools in EverydayHub yet. As men-focused health, fitness, or grooming tools are added later, they will appear right here.',
+      ta: 'தற்போது ஆண்களுக்கான தனிப்பட்ட கருவிகள் எதுவும் இல்லை. எதிர்காலத்தில் ஆண்களுக்கான உடல்நல & வாழ்க்கைக் கருவிகள் இங்கே சேர்க்கப்படும்.',
     },
   },
   actions: {

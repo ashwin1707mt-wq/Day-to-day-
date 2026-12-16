@@ -3,7 +3,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 import { Download, Loader2, RotateCcw } from 'lucide-react';
 import { useApp } from '@/src/context/AppContext';
 import { t, UI_TEXT } from '@/src/data/translations';
-import { downloadBlob } from '@/src/lib/utils';
+import { dataUrlToBlob, downloadBlob } from '@/src/lib/utils';
 import { FileDropZone } from '@/src/components/FileDropZone';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardContent } from '@/src/components/ui/card';
@@ -20,7 +20,7 @@ interface RenderedPage {
 }
 
 export default function PdfToImage() {
-  const { lang } = useApp();
+  const { lang, showToast } = useApp();
   const [format, setFormat] = useState<'png' | 'jpeg'>('png');
   const [pages, setPages] = useState<RenderedPage[]>([]);
   const [busy, setBusy] = useState(false);
@@ -67,10 +67,10 @@ export default function PdfToImage() {
     }
   };
 
-  const downloadPage = async (page: RenderedPage) => {
-    const res = await fetch(page.dataUrl);
-    const blob = await res.blob();
+  const downloadPage = (page: RenderedPage) => {
+    const blob = dataUrlToBlob(page.dataUrl);
     downloadBlob(blob, `${fileName || 'page'}-${page.pageNum}.${format === 'jpeg' ? 'jpg' : 'png'}`);
+    showToast(lang === 'ta' ? 'படம் பதிவிறக்கத்திற்குத் தயார்!' : 'Image ready to download!', 'success');
   };
 
   return (

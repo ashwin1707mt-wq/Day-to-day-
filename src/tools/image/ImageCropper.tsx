@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Download, RotateCcw } from 'lucide-react';
 import { useApp } from '@/src/context/AppContext';
 import { t, UI_TEXT } from '@/src/data/translations';
@@ -9,11 +9,12 @@ import { Card, CardContent } from '@/src/components/ui/card';
 import { Label } from '@/src/components/ui/select';
 
 export default function ImageCropper() {
-  const { lang } = useApp();
+  const { lang, showToast } = useApp();
   const [file, setFile] = useState<File | null>(null);
   const [imgSrc, setImgSrc] = useState('');
   const [natW, setNatW] = useState(0);
   const [natH, setNatH] = useState(0);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   // Crop region in percentages 0-100
   const [xPct, setXPct] = useState(10);
@@ -27,8 +28,12 @@ export default function ImageCropper() {
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => {
+      imgRef.current = img;
       setFile(f);
-      setImgSrc(url);
+      setImgSrc((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return url;
+      });
       setNatW(img.naturalWidth);
       setNatH(img.naturalHeight);
       setXPct(10);
@@ -58,8 +63,7 @@ export default function ImageCropper() {
 
   const downloadCrop = () => {
     if (!file || !imgSrc) return;
-    const img = new Image();
-    img.onload = () => {
+    const drawAndExport = (img: HTMLImageElement) => {
       const sx = Math.round((xPct / 100) * natW);
       const sy = Math.round((yPct / 100) * natH);
       const sw = Math.max(1, Math.round((wPct / 100) * natW));
@@ -71,11 +75,23 @@ export default function ImageCropper() {
       if (!ctx) return;
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
       canvas.toBlob((blob) => {
-        if (!blob) return;
+        if (!blob) {
+          showToast(lang === 'ta' ? 'படத்தை வெட்ட முடியவில்லை.' : 'Could not crop image.', 'error');
+          return;
+        }
         const base = file.name.replace(/\.[^.]+$/, '');
         downloadBlob(blob, `${base}-cropped.png`);
+        showToast(lang === 'ta' ? 'வெட்டிய படம் பதிவிறக்கத்திற்குத் தயார்!' : 'Cropped image ready to download!', 'success');
       }, 'image/png');
     };
+
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      drawAndExport(imgRef.current);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => drawAndExport(img);
     img.src = imgSrc;
   };
 

@@ -1,0 +1,191 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 4
+        && id.size() <= 64
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTheme(theme) {
+      return theme is map
+        && theme.keys().hasAll(['accent', 'style', 'buttonShape'])
+        && theme.keys().hasOnly(['accent', 'style', 'buttonShape'])
+        && theme.accent is string && theme.accent.size() >= 1 && theme.accent.size() <= 32
+        && theme.style is string && theme.style.size() >= 1 && theme.style.size() <= 32
+        && theme.buttonShape is string && theme.buttonShape.size() >= 1 && theme.buttonShape.size() <= 24;
+    }
+
+    function isValidQuestionList(questions) {
+      return questions is list
+        && questions.size() <= 50
+        && (
+          questions.size() == 0
+          || (
+            questions[0] is map
+            && questions[0].keys().hasAll(['id', 'type', 'title', 'required'])
+            && questions[0].id is string && questions[0].id.size() >= 1 && questions[0].id.size() <= 64
+            && questions[0].type in [
+              'multiple-choice', 'checkboxes', 'dropdown',
+              'short-answer', 'long-answer', 'rating-scale',
+              'linear-scale', 'date'
+            ]
+            && questions[0].title is string && questions[0].title.size() <= 300
+            && questions[0].required is bool
+          )
+        );
+    }
+
+    function isValidSurvey(data, surveyId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'ownerName', 'title', 'description',
+          'instructions', 'welcomeMessage', 'status', 'theme',
+          'questions', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'ownerName', 'title', 'description',
+          'instructions', 'welcomeMessage', 'status', 'theme',
+          'questions', 'createdAt', 'updatedAt'
+        ])
+        && data.id == surveyId
+        && isValidId(data.id)
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 1500
+        && data.instructions is string && data.instructions.size() <= 1500
+        && data.welcomeMessage is string && data.welcomeMessage.size() <= 1000
+        && data.status in ['draft', 'published', 'closed']
+        && isValidTheme(data.theme)
+        && isValidQuestionList(data.questions)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSurveyResponse(data, surveyId, responseId) {
+      return data.keys().hasAll([
+          'id', 'surveyId', 'answers', 'respondentLabel', 'completionSeconds', 'submittedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'surveyId', 'answers', 'respondentLabel', 'completionSeconds', 'submittedAt'
+        ])
+        && data.id == responseId
+        && isValidId(data.id)
+        && data.surveyId == surveyId
+        && isValidId(data.surveyId)
+        && data.answers is map
+        && data.answers.size() <= 50
+        && data.respondentLabel is string && data.respondentLabel.size() <= 80
+        && data.completionSeconds is number
+        && data.completionSeconds >= 0
+        && data.completionSeconds <= 86400
+        && data.submittedAt is timestamp;
+    }
+
+    function isSurveyOwner(surveyId) {
+      return isVerified()
+        && exists(/databases/$(database)/documents/surveys/$(surveyId))
+        && get(/databases/$(database)/documents/surveys/$(surveyId)).data.ownerId == request.auth.uid;
+    }
+
+    match /surveys/{surveyId} {
+      // Shareable link reads allowed when published or closed; drafts private to owner
+      allow get: if isValidId(surveyId) && resource != null && (
+        existing().status in ['published', 'closed']
+        || (isVerified() && existing().ownerId == request.auth.uid)
+      );
+
+      // List queries strictly scoped to authenticated creator's own surveys
+      allow list: if isVerified() && existing().ownerId == request.auth.uid;
+
+      // Only verified creators can create surveys owned by themselves with server timestamps
+      allow create: if isVerified()
+        && isValidId(surveyId)
+        && isValidSurvey(incoming(), surveyId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Action-based update branches strictly enforcing owner identity and immutable fields
+      allow update: if isVerified()
+        && isValidId(surveyId)
+        && resource != null
+        && existing().ownerId == request.auth.uid
+        && isValidSurvey(incoming(), surveyId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'description', 'instructions', 'welcomeMessage',
+            'theme', 'questions', 'status', 'ownerName', 'updatedAt'
+          ])
+          ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            && (
+              (existing().status == 'draft' && incoming().status == 'published')
+              || (existing().status == 'published' && incoming().status == 'closed')
+              || (existing().status == 'closed' && incoming().status == 'published')
+            )
+          )
+        );
+
+      allow delete: if isVerified()
+        && isValidId(surveyId)
+        && resource != null
+        && existing().ownerId == request.auth.uid;
+
+      match /responses/{responseId} {
+        // Only the parent survey owner may read, list, or delete submitted responses
+        allow get: if isValidId(surveyId)
+          && isValidId(responseId)
+          && resource != null
+          && isSurveyOwner(surveyId);
+
+        allow list: if isValidId(surveyId) && isSurveyOwner(surveyId);
+
+        // Anyone with the link may submit a response without an account ONLY while survey is published
+        allow create: if isValidId(surveyId)
+          && isValidId(responseId)
+          && isValidSurveyResponse(incoming(), surveyId, responseId)
+          && incoming().submittedAt == request.time
+          && exists(/databases/$(database)/documents/surveys/$(surveyId))
+          && get(/databases/$(database)/documents/surveys/$(surveyId)).data.status == 'published';
+
+        allow update: if false;
+
+        allow delete: if isValidId(surveyId)
+          && isValidId(responseId)
+          && resource != null
+          && isSurveyOwner(surveyId);
+      }
+    }
+  }
+}

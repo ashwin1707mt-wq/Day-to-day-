@@ -15,6 +15,8 @@ interface AppContextValue {
   toggleFavorite: (toolId: string) => void;
   isFavorite: (toolId: string) => boolean;
   recentTools: string[];
+  toolUsageCounts: Record<string, number>;
+  getToolUsageCount: (toolId: string) => number;
   recordToolUse: (toolId: string) => void;
   toasts: ToastMessage[];
   showToast: (message: string, type?: 'success' | 'error' | 'info') => void;
@@ -62,6 +64,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const [recentTools, setRecentTools] = useState<string[]>(() =>
     safeReadJSON<string[]>('eh_recent_tools', [])
+  );
+
+  const [toolUsageCounts, setToolUsageCounts] = useState<Record<string, number>>(() =>
+    safeReadJSON<Record<string, number>>('eh_tool_usage_counts', {})
   );
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -147,10 +153,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [favorites]
   );
 
+  const getToolUsageCount = useCallback(
+    (toolId: string) => toolUsageCounts[toolId] || 0,
+    [toolUsageCounts]
+  );
+
   const recordToolUse = useCallback((toolId: string) => {
     setRecentTools((prev) => {
       const next = [toolId, ...prev.filter((id) => id !== toolId)].slice(0, 8);
       localStorage.setItem('eh_recent_tools', JSON.stringify(next));
+      return next;
+    });
+    setToolUsageCounts((prev) => {
+      const next = { ...prev, [toolId]: (prev[toolId] || 0) + 1 };
+      localStorage.setItem('eh_tool_usage_counts', JSON.stringify(next));
       return next;
     });
   }, []);
@@ -215,6 +231,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         toggleFavorite,
         isFavorite,
         recentTools,
+        toolUsageCounts,
+        getToolUsageCount,
         recordToolUse,
         toasts,
         showToast,

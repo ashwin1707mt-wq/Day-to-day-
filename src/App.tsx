@@ -1,33 +1,54 @@
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { AppPage, CategoryId } from '@/src/types';
+import { AppPage, ToolAudience } from '@/src/types';
 import { AppProvider, useApp } from '@/src/context/AppContext';
-import { getToolById } from '@/src/data/toolsCatalog';
+import { getToolById, resolveCategoryId } from '@/src/data/toolsCatalog';
 import { TOOL_COMPONENTS } from '@/src/tools/toolRegistry';
 import { Navbar } from '@/src/components/Navbar';
 import { Footer } from '@/src/components/Footer';
 import { ToolShell } from '@/src/components/ToolShell';
 import { ToastContainer } from '@/src/components/ToastContainer';
+import { DownloadTray } from '@/src/components/DownloadTray';
 import { VoiceAssistantPanel } from '@/src/components/VoiceAssistantPanel';
 import { CinematicIntro } from '@/src/components/CinematicIntro';
+import { AestheticStarfieldBackdrop } from '@/src/components/AestheticStarfieldBackdrop';
+import { LiquidGlassProvider } from '@/src/components/LiquidGlassProvider';
+import { PublicSurveyPage } from '@/src/components/PublicSurveyPage';
 import { HomePage } from '@/src/pages/HomePage';
 import { AllToolsPage } from '@/src/pages/AllToolsPage';
 import { CategoriesPage } from '@/src/pages/CategoriesPage';
 import { AboutPage, ContactPage, PrivacyPage } from '@/src/pages/InfoPages';
 
+function parseAudienceParam(raw?: string | null): ToolAudience | undefined {
+  if (raw === 'women' || raw === 'men' || raw === 'general') return raw;
+  return undefined;
+}
+
 function parseHash(): AppPage {
   const hash = window.location.hash.replace(/^#/, '');
   if (!hash || hash === 'home') return { view: 'home' };
-  if (hash === 'tools') return { view: 'all-tools' };
-  if (hash.startsWith('tools/')) {
-    return { view: 'all-tools', category: hash.slice(6) as CategoryId };
+  const [pathPart, queryPart] = hash.split('?');
+  const params = new URLSearchParams(queryPart || '');
+  const audience = parseAudienceParam(params.get('audience'));
+
+  if (pathPart === 'tools') return { view: 'all-tools', audience };
+  if (pathPart.startsWith('tools/')) {
+    const resolved = resolveCategoryId(pathPart.slice(6));
+    return resolved
+      ? { view: 'all-tools', category: resolved, audience }
+      : { view: 'all-tools', audience };
   }
-  if (hash === 'categories') return { view: 'categories' };
-  if (hash === 'about') return { view: 'about' };
-  if (hash === 'privacy') return { view: 'privacy' };
-  if (hash === 'contact') return { view: 'contact' };
-  if (hash.startsWith('tool/')) {
-    return { view: 'tool', toolId: hash.slice(5) };
+  if (pathPart === 'categories') return { view: 'categories' };
+  if (pathPart === 'about') return { view: 'about' };
+  if (pathPart === 'privacy') return { view: 'privacy' };
+  if (pathPart === 'contact') return { view: 'contact' };
+  if (pathPart.startsWith('tool/')) {
+    const cleanToolId = pathPart.slice(5);
+    return { view: 'tool', toolId: cleanToolId };
+  }
+  if (pathPart.startsWith('survey/')) {
+    const cleanSurveyId = pathPart.slice(7).replace(/[^a-zA-Z0-9_-]/g, '');
+    if (cleanSurveyId) return { view: 'survey', surveyId: cleanSurveyId };
   }
   return { view: 'home' };
 }
@@ -36,8 +57,10 @@ function toHash(page: AppPage): string {
   switch (page.view) {
     case 'home':
       return '#home';
-    case 'all-tools':
-      return page.category ? `#tools/${page.category}` : '#tools';
+    case 'all-tools': {
+      const base = page.category ? `#tools/${page.category}` : '#tools';
+      return page.audience ? `${base}?audience=${page.audience}` : base;
+    }
     case 'categories':
       return '#categories';
     case 'about':
@@ -48,6 +71,8 @@ function toHash(page: AppPage): string {
       return '#contact';
     case 'tool':
       return `#tool/${page.toolId}`;
+    case 'survey':
+      return `#survey/${page.surveyId}`;
   }
 }
 
@@ -66,7 +91,14 @@ function ToolLoadingFallback() {
 function AppShell() {
   const { recordToolUse } = useApp();
   const [page, setPage] = useState<AppPage>(() => parseHash());
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => !window.location.hash.startsWith('#survey/'));
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
+
+  useEffect(() => {
+    const onQuotaExceeded = () => setGmpQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -100,7 +132,13 @@ function AppShell() {
       return <HomePage onNavigate={navigate} onOpenTool={openTool} />;
     }
     if (page.view === 'all-tools') {
-      return <AllToolsPage initialCategory={page.category} onOpenTool={openTool} />;
+      return (
+        <AllToolsPage
+          initialCategory={page.category}
+          initialAudience={page.audience}
+          onOpenTool={openTool}
+        />
+      );
     }
     if (page.view === 'categories') {
       return <CategoriesPage onNavigate={navigate} onOpenTool={openTool} />;
@@ -132,23 +170,46 @@ function AppShell() {
         </ToolShell>
       );
     }
+    if (page.view === 'survey') {
+      return <PublicSurveyPage surveyId={page.surveyId} onNavigate={navigate} />;
+    }
     return <HomePage onNavigate={navigate} onOpenTool={openTool} />;
   };
 
   return (
-    <>
+    <LiquidGlassProvider>
       {showIntro && <CinematicIntro onComplete={() => setShowIntro(false)} />}
       <div
         aria-hidden={showIntro}
-        className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
+        className="relative min-h-screen flex flex-col bg-gradient-to-b from-slate-50 via-blue-50/35 to-slate-100/80 text-slate-900 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/30 dark:text-slate-100"
       >
-        <Navbar currentPage={page} onNavigate={navigate} />
-        <main className="flex-1">{renderPage()}</main>
-        <Footer onNavigate={navigate} />
+        <AestheticStarfieldBackdrop />
+        {gmpQuotaExceeded && (
+          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+            <span>
+              Google Maps Platform quota reached. If you are the app owner, visit{' '}
+              <a
+                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-semibold text-amber-950 hover:text-amber-800"
+              >
+                maps developer site
+              </a>{' '}
+              for instructions to update your account.
+            </span>
+          </div>
+        )}
+        <div className="relative z-10 flex min-h-screen flex-col">
+          <Navbar currentPage={page} onNavigate={navigate} />
+          <main className="flex-1">{renderPage()}</main>
+          <Footer onNavigate={navigate} />
+        </div>
         <VoiceAssistantPanel mode="floating" onOpenTool={openTool} />
+        <DownloadTray />
         <ToastContainer />
       </div>
-    </>
+    </LiquidGlassProvider>
   );
 }
 

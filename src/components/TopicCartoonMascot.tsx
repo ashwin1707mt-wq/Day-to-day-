@@ -14,20 +14,36 @@ export const TOPIC_CARTOON_GUIDES: Record<
     tip: { en: string; ta: string };
   }
 > = {
+  'daily-productivity': {
+    characterName: { en: 'Turbo Whiskers', ta: 'டர்போ பூனை' },
+    styleLabel: { en: 'Retro Cartoon Hero', ta: 'ரெட்ரோ கார்ட்டூன் ஹீரோ' },
+    tip: {
+      en: 'Stay organized with daily planners, Pomodoro focus sessions, groceries, dates, and habits saved in your browser.',
+      ta: 'தினசரி திட்டம், போமோடோரோ கவனம், மளிகைப் பட்டியல் மற்றும் பழக்க வழக்கங்களை எளிதாக நிர்வகியுங்கள்.',
+    },
+  },
+  'calculators-converters': {
+    characterName: { en: 'Chef Boba', ta: 'செஃப் போபா' },
+    styleLabel: { en: 'Precision Bear', ta: 'கணக்கீட்டுக் கரடி' },
+    tip: {
+      en: 'Compute math, percentages, ages, distances, temperatures, world time zones, and kitchen cup conversions instantly.',
+      ta: 'கணிதம், சதவீதம், வயது, தூரம், வெப்பநிலை, உலக நேரம் மற்றும் சமையல் அளவீடுகளை உடனே கணக்கிடுங்கள்.',
+    },
+  },
   education: {
     characterName: { en: 'Kitsune Sensei', ta: 'கிட்சுனே குரு' },
     styleLabel: { en: 'Anime Scholar Fox', ta: 'அனிமே நரி மாணவர்' },
     tip: {
-      en: 'Pick a calculator, timetable, or word counter below—enter your numbers and get instant step-by-step answers!',
-      ta: 'கணிப்பான், படிப்பு அட்டவணை அல்லது சொல் எண்ணிக்கையைத் தேர்ந்தெடுத்து எண்களை உள்ளிடுங்கள்—உடனடி விடை கிடைக்கும்!',
+      en: 'Track CGPA, exam countdowns, study timetables, English–Tamil dictionaries, grammar, and vocabulary flashcards!',
+      ta: 'CGPA, தேர்வு நாட்கள், படிப்பு அட்டவணை, ஆங்கிலம்–தமிழ் அகராதி மற்றும் இலக்கணப் பயிற்சியைத் தொடங்குங்கள்!',
     },
   },
-  pdf: {
-    characterName: { en: 'Inspector Shiba', ta: 'இன்ஸ்பெக்டர் ஷிபா' },
-    styleLabel: { en: 'Kawaii Detective Pup', ta: 'துப்பறியும் நாய்க்குட்டி' },
+  'ai-smart': {
+    characterName: { en: 'Piko Dragon', ta: 'பிக்கோ டிராகன்' },
+    styleLabel: { en: 'Smart Voice Dragon', ta: 'ஸ்மார்ட் குரல் டிராகன்' },
     tip: {
-      en: 'Drop your PDFs or text files here—I merge, split, and format everything privately right inside your browser!',
-      ta: 'உங்கள் PDF அல்லது உரைக் கோப்புகளை இங்கே இடுங்கள்—அனைத்தும் உங்கள் உலாவியிலேயே பாதுகாப்பாகச் செய்யப்படும்!',
+      en: 'Ask study doubts by voice, translate across 7 languages, dictate notes hands-free, and listen to any text aloud!',
+      ta: 'குரல் மூலம் சந்தேகங்களைக் கேளுங்கள், 7 மொழிகளில் மொழிபெயருங்கள் மற்றும் பேச்சை உரையாக்குங்கள்!',
     },
   },
   image: {
@@ -38,6 +54,22 @@ export const TOPIC_CARTOON_GUIDES: Record<
       ta: 'விண்ணப்பப் படிவங்களுக்காகப் படத்தின் அளவைக் குறைக்க, வெட்ட அல்லது PNG/JPG ஆக மாற்றப் படத்தைத் தேர்ந்தெடுக்கவும்.',
     },
   },
+  pdf: {
+    characterName: { en: 'Inspector Shiba', ta: 'இன்ஸ்பெக்டர் ஷிபா' },
+    styleLabel: { en: 'Kawaii Detective Pup', ta: 'துப்பறியும் நாய்க்குட்டி' },
+    tip: {
+      en: 'Drop your PDFs or text files here—I merge, split, convert, and inspect everything privately right inside your browser!',
+      ta: 'உங்கள் PDF அல்லது உரைக் கோப்புகளை இங்கே இடுங்கள்—அனைத்தும் உங்கள் உலாவியிலேயே பாதுகாப்பாகச் செய்யப்படும்!',
+    },
+  },
+  'text-writing': {
+    characterName: { en: 'Writer Kitsune', ta: 'எழுத்து நரி' },
+    styleLabel: { en: 'Reading & Style Guide', ta: 'எழுத்து & வாசிப்பு வழிகாட்டி' },
+    tip: {
+      en: 'Count words, clean text lines, switch letter case, enjoy distraction-free reading, or boost text scale & contrast.',
+      ta: 'சொற்களை எண்ணுங்கள், உரையைத் திருத்துங்கள், அமைதியாகப் படியுங்கள் அல்லது எழுத்து அளவை சரிசெய்யுங்கள்.',
+    },
+  },
   finance: {
     characterName: { en: 'Master Bao', ta: 'மாஸ்டர் பாவோ' },
     styleLabel: { en: 'Kung-Fu Rupee Panda', ta: 'குங்-ஃபூ பாண்டா' },
@@ -46,55 +78,87 @@ export const TOPIC_CARTOON_GUIDES: Record<
       ta: 'மாத பட்ஜெட், EMI கடன் தவணை, GST வரி மற்றும் தினசரி செலவுகளை ரூபாயில் (₹) எளிதாகக் கணக்கிடுங்கள்.',
     },
   },
-  productivity: {
-    characterName: { en: 'Turbo Whiskers', ta: 'டர்போ பூனை' },
-    styleLabel: { en: 'Retro Cartoon Hero', ta: 'ரெட்ரோ கார்ட்டூன் ஹீரோ' },
-    tip: {
-      en: 'Stay organized with daily planners, Pomodoro focus sessions, checklists, and habits saved in your browser.',
-      ta: 'தினசரி திட்டம், போமோடோரோ கவனம் மற்றும் பழக்க வழக்க அட்டவணையுடன் உங்கள் நேரத்தைச் சிறப்பாகப் பயன்படுத்துங்கள்.',
-    },
-  },
-  language: {
-    characterName: { en: 'Piko Dragon', ta: 'பிக்கோ டிராகன்' },
-    styleLabel: { en: 'Pocket Story Dragon', ta: 'கதை டிராகன்' },
-    tip: {
-      en: 'Translate across 7 languages, search English–Tamil dictionaries, practice grammar, and build vocabulary!',
-      ta: '7 மொழிகளில் மொழிபெயர்க்க, ஆங்கிலம்–தமிழ் அகராதி பார்க்க மற்றும் இலக்கணப் பயிற்சி செய்ய இங்கே தொடங்கலாம்!',
-    },
-  },
-  technology: {
+  developer: {
     characterName: { en: 'Neo-Chibi Bot', ta: 'நியோ ரோபோ' },
     styleLabel: { en: 'Cyberpunk Mecha Bot', ta: 'சைபர்பங்க் ரோபோ' },
     tip: {
-      en: 'Generate UPI & Wi-Fi QR codes, build strong passwords, format JSON/HTML, and pick accessible colours.',
-      ta: 'UPI மற்றும் Wi-Fi QR குறியீடுகள், வலுவான கடவுச்சொல், JSON/HTML வடிவமைப்பு அனைத்தையும் எளிதாகச் செய்யுங்கள்.',
+      en: 'Generate UPI & Wi-Fi QR codes, encode URL/Base64, format JSON/HTML cleanly, and test accessible colours.',
+      ta: 'UPI & Wi-Fi QR குறியீடுகள், URL/Base64, JSON/HTML வடிவமைப்பு மற்றும் நிறத் தேர்வுகளை எளிதாகச் செய்யுங்கள்.',
     },
   },
   travel: {
     characterName: { en: 'Captain Flipper', ta: 'கேப்டன் ஃப்ளிப்பர்' },
     styleLabel: { en: 'Cool Street Penguin', ta: 'பயணப் பெங்குயின்' },
     tip: {
-      en: 'Convert kilometers, temperatures, and IST world time zones, or split fuel & travel budgets before any trip!',
-      ta: 'பயணத்திற்கு முன் தூரம், வெப்பநிலை, உலக நேர மண்டலம் மற்றும் எரிபொருள் செலவை எளிதாகக் கணக்கிடுங்கள்!',
+      en: 'Check Google Maps place distances & travel times, track live GPS routes, and estimate fuel & trip budgets!',
+      ta: 'Google Maps தூரம், நேரலை GPS பாதை, எரிபொருள் செலவு மற்றும் பயணத் திட்டத்தை உடனே கணக்கிடுங்கள்!',
     },
   },
-  accessibility: {
+  security: {
+    characterName: { en: 'Cyber Guardian', ta: 'பாதுகாப்புக் காவலர்' },
+    styleLabel: { en: 'Privacy Shield Bot', ta: 'தனியுரிமைக் காவலர்' },
+    tip: {
+      en: 'Generate strong cryptographic passwords offline and look up phone formats or consented safety check-in links.',
+      ta: 'வலுவான கடவுச்சொற்களை உருவாக்குங்கள் மற்றும் தொலைபேசி எண் & சம்மத Check-In விவரங்களைச் சரிபாருங்கள்.',
+    },
+  },
+  health: {
     characterName: { en: 'Lumi Bunny', ta: 'லூமி முயல்' },
-    styleLabel: { en: 'Magical Star Bunny', ta: 'மாயாஜால முயல்' },
+    styleLabel: { en: 'Gentle Wellness Bunny', ta: 'ஆரோக்கிய முயல்' },
     tip: {
-      en: 'Read pages aloud, type using your voice in Tamil or English, adjust text scale, and enable high contrast.',
-      ta: 'உரையைக் குரலாகக் கேட்க, தமிழ்/ஆங்கிலத்தில் பேசித் தட்டச்சு செய்ய மற்றும் எழுத்து அளவை மாற்ற உதவுகிறேன்.',
+      en: 'Keep cycle dates completely private on your device with estimated upcoming dates, calendar view, and optional reminders.',
+      ta: 'மாதவிடாய் சுழற்சித் தகவல்களை உங்கள் சாதனத்தில் மட்டும் பாதுகாப்பாகப் பதிவு செய்து மதிப்பீட்டு நாட்களைப் பாருங்கள்.',
     },
   },
-  daily: {
-    characterName: { en: 'Chef Boba', ta: 'செஃப் போபா' },
-    styleLabel: { en: 'Cozy Chai Bear', ta: 'சமையல் கரடி' },
+  surveys: {
+    characterName: { en: 'Survey Whiskers', ta: 'கருத்துக்கணிப்பு ஹீரோ' },
+    styleLabel: { en: 'Form & Poll Builder', ta: 'படிவ உருவாக்கி' },
     tip: {
-      en: 'Calculate dates, convert kitchen cups & grams, pick random choices, and manage your grocery list easily.',
-      ta: 'தேதி கணக்கீடு, சமையல் அளவீடுகள், மளிகைப் பட்டியல் மற்றும் முடிவு எடுக்கும் கருவிகளைப் பயன்படுத்துங்கள்.',
+      en: 'Design multi-question surveys, customize colours, share a public link, and export all collected responses to CSV or PDF.',
+      ta: 'பல்வேறு கேள்வி வகைகளுடன் படிவத்தை உருவாக்கிப் பகிர்ந்து, பதில்களை CSV அல்லது PDF-ஆகப் பதிவிறக்குங்கள்.',
     },
   },
 };
+
+type MascotSvgVariant =
+  | 'fox'
+  | 'shiba'
+  | 'neko'
+  | 'panda'
+  | 'turbo'
+  | 'dragon'
+  | 'bot'
+  | 'penguin'
+  | 'bunny'
+  | 'bear';
+
+function getMascotVariant(categoryId: CategoryId): MascotSvgVariant {
+  switch (categoryId) {
+    case 'education':
+    case 'text-writing':
+      return 'fox';
+    case 'pdf':
+      return 'shiba';
+    case 'image':
+      return 'neko';
+    case 'finance':
+      return 'panda';
+    case 'daily-productivity':
+    case 'surveys':
+      return 'turbo';
+    case 'ai-smart':
+      return 'dragon';
+    case 'developer':
+    case 'security':
+      return 'bot';
+    case 'travel':
+      return 'penguin';
+    case 'health':
+      return 'bunny';
+    case 'calculators-converters':
+      return 'bear';
+  }
+}
 
 interface MascotProps {
   categoryId: CategoryId;
@@ -104,6 +168,7 @@ interface MascotProps {
 
 export function TopicCartoonMascot({ categoryId, size = 'md', className }: MascotProps) {
   const reduced = useReducedMotion();
+  const variant = getMascotVariant(categoryId);
 
   const sizeClass =
     size === 'sm' ? 'w-16 h-16' : size === 'lg' ? 'w-28 h-28' : 'w-20 h-20';
@@ -152,8 +217,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
       className={cn('relative shrink-0 select-none', sizeClass, className)}
       aria-hidden="true"
     >
-      {/* 1. EDUCATION: Kitsune Sensei (Anime Chibi Fox Scholar) */}
-      {categoryId === 'education' && (
+      {/* 1. Kitsune Sensei (Anime Chibi Fox Scholar) */}
+      {variant === 'fox' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#DBEAFE" />
           {/* Wagging Fluffy Fox Tail */}
@@ -202,8 +267,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 2. PDF & DOCUMENTS: Inspector Shiba (Kawaii Detective Shiba Inu) */}
-      {categoryId === 'pdf' && (
+      {/* 2. Inspector Shiba (Kawaii Detective Shiba Inu) */}
+      {variant === 'shiba' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#EDE9FE" />
           {/* Curly Shiba Tail */}
@@ -249,8 +314,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 3. IMAGE TOOLS: Mochi Neko (Pop-Art Beret Cat Painter) */}
-      {categoryId === 'image' && (
+      {/* 3. Mochi Neko (Pop-Art Beret Cat Painter) */}
+      {variant === 'neko' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#E0E7FF" />
           {/* Curled Calico Tail */}
@@ -301,8 +366,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 4. FINANCE: Master Bao (Kung-Fu Rupee Panda) */}
-      {categoryId === 'finance' && (
+      {/* 4. Master Bao (Kung-Fu Rupee Panda) */}
+      {variant === 'panda' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#D1FAE5" />
           {/* Martial Arts Vest */}
@@ -344,8 +409,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 5. PRODUCTIVITY: Turbo Whiskers (Retro Rubberhose Cartoon Hero) */}
-      {categoryId === 'productivity' && (
+      {/* 5. Turbo Whiskers (Retro Rubberhose Cartoon Hero) */}
+      {variant === 'turbo' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#E0F2FE" />
           {/* Energetic Red Scarf */}
@@ -388,8 +453,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 6. LANGUAGE: Piko Dragon (Pocket Story Dragon) */}
-      {categoryId === 'language' && (
+      {/* 6. Piko Dragon (Pocket Story Dragon) */}
+      {variant === 'dragon' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#FEF3C7" />
           {/* Cute Flapping Wings */}
@@ -435,8 +500,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 7. TECHNOLOGY: Neo-Chibi Bot (Cyberpunk Mecha Bot) */}
-      {categoryId === 'technology' && (
+      {/* 7. Neo-Chibi Bot (Cyberpunk Mecha Bot) */}
+      {variant === 'bot' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#CFFAFE" />
           {/* Antenna */}
@@ -470,8 +535,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 8. TRAVEL: Captain Flipper (Cool Streetwear Penguin) */}
-      {categoryId === 'travel' && (
+      {/* 8. Captain Flipper (Cool Streetwear Penguin) */}
+      {variant === 'penguin' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#CCFBF1" />
           {/* Hoodie Torso */}
@@ -501,8 +566,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 9. ACCESSIBILITY: Lumi Bunny (Magical Star Bunny) */}
-      {categoryId === 'accessibility' && (
+      {/* 9. Lumi Bunny (Magical Star Bunny) */}
+      {variant === 'bunny' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#FFE4E6" />
           {/* Tall Wiggling Bunny Ears */}
@@ -538,8 +603,8 @@ export function TopicCartoonMascot({ categoryId, size = 'md', className }: Masco
         </svg>
       )}
 
-      {/* 10. DAILY LIFE: Chef Boba (Cozy Chai Bear) */}
-      {categoryId === 'daily' && (
+      {/* 10. Chef Boba (Cozy Chai Bear) */}
+      {variant === 'bear' && (
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <circle cx="60" cy="64" r="48" fill="#FFEDD5" />
           {/* Bear Ears */}

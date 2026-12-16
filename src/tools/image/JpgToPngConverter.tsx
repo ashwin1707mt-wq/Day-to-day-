@@ -14,7 +14,7 @@ interface ConvertedItem {
 }
 
 export default function JpgToPngConverter() {
-  const { lang } = useApp();
+  const { lang, showToast } = useApp();
   const [items, setItems] = useState<ConvertedItem[]>([]);
   const [error, setError] = useState('');
 
@@ -94,7 +94,19 @@ export default function JpgToPngConverter() {
                     </div>
                   </div>
                 </div>
-                <Button type="button" size="sm" onClick={() => downloadBlob(item.blob, item.name)}>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => {
+                    downloadBlob(item.blob, item.name);
+                    showToast(
+                      lang === 'ta'
+                        ? 'PNG படம் பதிவிறக்கத்திற்குத் தயார்!'
+                        : 'PNG image ready to download!',
+                      'success'
+                    );
+                  }}
+                >
                   <Download className="h-3.5 w-3.5" />
                   <span>{t(UI_TEXT.actions.download, lang)}</span>
                 </Button>

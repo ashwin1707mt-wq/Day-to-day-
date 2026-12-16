@@ -19,7 +19,7 @@ export function Footer({ onNavigate }: FooterProps) {
   ];
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+    <footer className="mt-16 border-t border-slate-200/75 bg-white/70 dark:border-white/10 dark:bg-slate-950/65">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>

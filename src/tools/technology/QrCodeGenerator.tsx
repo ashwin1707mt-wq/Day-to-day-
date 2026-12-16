@@ -3,7 +3,7 @@ import QRCode from 'qrcode';
 import { Copy, Download, RotateCcw } from 'lucide-react';
 import { useApp } from '@/src/context/AppContext';
 import { t, UI_TEXT } from '@/src/data/translations';
-import { downloadBlob, downloadText } from '@/src/lib/utils';
+import { dataUrlToBlob, downloadBlob, downloadText } from '@/src/lib/utils';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardContent } from '@/src/components/ui/card';
 import { Input } from '@/src/components/ui/input';
@@ -13,7 +13,7 @@ import { Textarea } from '@/src/components/ui/textarea';
 type QrMode = 'text' | 'upi' | 'wifi';
 
 export default function QrCodeGenerator() {
-  const { lang, copyToClipboard } = useApp();
+  const { lang, copyToClipboard, showToast } = useApp();
   const [mode, setMode] = useState<QrMode>('text');
   const [text, setText] = useState('https://everydayhub.in');
 
@@ -69,11 +69,11 @@ export default function QrCodeGenerator() {
       .catch(() => setSvgStr(''));
   }, [payload, fgColor, bgColor]);
 
-  const downloadPng = async () => {
+  const downloadPng = () => {
     if (!dataUrl) return;
-    const res = await fetch(dataUrl);
-    const blob = await res.blob();
+    const blob = dataUrlToBlob(dataUrl);
     downloadBlob(blob, 'everydayhub-qr.png');
+    showToast(lang === 'ta' ? 'QR PNG பதிவிறக்கத்திற்குத் தயார்!' : 'QR PNG ready to download!', 'success');
   };
 
   return (

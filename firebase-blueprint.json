@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "Survey": {
+      "title": "Survey",
+      "description": "A customizable multi-question survey created by an authenticated user and optionally published via a unique share link.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique URL-safe survey identifier",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the survey creator",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Non-sensitive display label of the survey creator",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "description": "Survey title displayed to respondents",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Overview description of the survey purpose",
+          "maxLength": 1500
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Respondent instructions for completing the survey",
+          "maxLength": 1500
+        },
+        "welcomeMessage": {
+          "type": "string",
+          "description": "Welcome banner message shown before the questions",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Publishing lifecycle status of the survey",
+          "enum": ["draft", "published", "closed"]
+        },
+        "theme": {
+          "type": "object",
+          "description": "Visual theme configuration (accent color key, header style, button style)"
+        },
+        "questions": {
+          "type": "array",
+          "description": "Ordered list of up to 50 structured survey questions"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the survey was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the survey was last updated"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "ownerName",
+        "title",
+        "description",
+        "instructions",
+        "welcomeMessage",
+        "status",
+        "theme",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SurveyResponse": {
+      "title": "SurveyResponse",
+      "description": "An individual respondent submission stored under a published survey without requiring respondent login.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique URL-safe response identifier",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "surveyId": {
+          "type": "string",
+          "description": "Parent survey identifier matching the document path",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "answers": {
+          "type": "object",
+          "description": "Key-value map of questionId to submitted answer value"
+        },
+        "respondentLabel": {
+          "type": "string",
+          "description": "Optional non-PII respondent display tag",
+          "maxLength": 80
+        },
+        "completionSeconds": {
+          "type": "number",
+          "description": "Elapsed completion duration in seconds"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforced on submission"
+        }
+      },
+      "required": [
+        "id",
+        "surveyId",
+        "answers",
+        "respondentLabel",
+        "completionSeconds",
+        "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/surveys/{surveyId}": {
+      "schema": { "$ref": "#/entities/Survey" },
+      "description": "Creator-owned surveys; published and closed surveys are individually readable by share link while drafts and listings remain private to the owner."
+    },
+    "/surveys/{surveyId}/responses/{responseId}": {
+      "schema": { "$ref": "#/entities/SurveyResponse" },
+      "description": "Immutable survey responses submitted openly when the parent survey is published; readable and deletable only by the survey owner."
+    }
+  }
+}

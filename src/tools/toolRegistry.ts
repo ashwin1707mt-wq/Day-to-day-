@@ -44,6 +44,7 @@ export const TOOL_COMPONENTS: Record<
   'pomodoro-timer': lazy(() => import('@/src/tools/productivity/PomodoroTimer')),
   'habit-tracker': lazy(() => import('@/src/tools/productivity/HabitTracker')),
   'checklist-generator': lazy(() => import('@/src/tools/productivity/ChecklistGenerator')),
+  'survey-creator': lazy(() => import('@/src/tools/productivity/SurveyCreator')),
 
   // Language
   'english-to-tamil-dictionary': lazy(() => import('@/src/tools/language/EnglishToTamilDictionary')),
@@ -68,6 +69,8 @@ export const TOOL_COMPONENTS: Record<
   'time-zone-converter': lazy(() => import('@/src/tools/travel/TimeZoneConverter')),
   'travel-budget-calculator': lazy(() => import('@/src/tools/travel/TravelBudgetCalculator')),
   'fuel-cost-calculator': lazy(() => import('@/src/tools/travel/FuelCostCalculator')),
+  'gps-tracking-agent': lazy(() => import('@/src/tools/travel/GpsTrackingAgent')),
+  'quick-place-distance': lazy(() => import('@/src/tools/travel/QuickPlaceDistance')),
 
   // Accessibility
   'text-to-speech': lazy(() => import('@/src/tools/accessibility/TextToSpeech')),
@@ -83,4 +86,6 @@ export const TOOL_COMPONENTS: Record<
   'decision-picker': lazy(() => import('@/src/tools/daily/DecisionPicker')),
   'recipe-measurement-converter': lazy(() => import('@/src/tools/daily/RecipeMeasurementConverter')),
   'shopping-checklist': lazy(() => import('@/src/tools/daily/ShoppingChecklist')),
+  'period-tracker': lazy(() => import('@/src/tools/daily/PeriodTracker')),
+  'phone-number-tracker': lazy(() => import('@/src/tools/daily/PhoneNumberTracker')),
 };

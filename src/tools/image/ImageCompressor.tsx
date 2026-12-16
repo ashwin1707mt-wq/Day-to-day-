@@ -9,7 +9,7 @@ import { Card, CardContent } from '@/src/components/ui/card';
 import { Label, Select } from '@/src/components/ui/select';
 
 export default function ImageCompressor() {
-  const { lang } = useApp();
+  const { lang, showToast } = useApp();
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(75);
   const [format, setFormat] = useState<'image/jpeg' | 'image/webp'>('image/jpeg');
@@ -139,6 +139,12 @@ export default function ImageCompressor() {
                   const ext = format === 'image/webp' ? 'webp' : 'jpg';
                   const base = file.name.replace(/\.[^.]+$/, '');
                   downloadBlob(compressedBlob, `${base}-compressed.${ext}`);
+                  showToast(
+                    lang === 'ta'
+                      ? 'சுருக்கப்பட்ட படம் பதிவிறக்கத்திற்குத் தயார்!'
+                      : 'Compressed image ready to download!',
+                    'success'
+                  );
                 }}
               >
                 <Download className="h-4 w-4" />

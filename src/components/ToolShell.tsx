@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowLeft, ChevronRight, Lock, Star, Volume2 } from 'lucide-react';
 import { ToolMeta } from '@/src/types';
 import { useApp } from '@/src/context/AppContext';
@@ -10,6 +10,7 @@ import {
   TopicCartoonMascot,
   speakTopicGuide,
 } from '@/src/components/TopicCartoonMascot';
+import { useLiquidSurface } from '@/src/components/LiquidGlassProvider';
 import { Button } from '@/src/components/ui/button';
 import { cn } from '@/src/lib/utils';
 
@@ -26,6 +27,13 @@ export function ToolShell({ tool, onBack, onSelectCategory, children }: ToolShel
   const fav = isFavorite(tool.id);
   const guide = TOPIC_CARTOON_GUIDES[tool.category];
   const instructionText = t(tool.instructions, lang);
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  useLiquidSurface(headerRef, {
+    tier: 'card',
+    radius: 14,
+    accent: tool.id === 'period-tracker' ? 'rose' : 'neutral',
+  });
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-6 sm:py-8">
@@ -78,10 +86,13 @@ export function ToolShell({ tool, onBack, onSelectCategory, children }: ToolShel
       </div>
 
       {/* Tool Header */}
-      <div className="mb-6 rounded-xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div
+        ref={headerRef}
+        className="liquid-glass-card mb-6 rounded-xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+      >
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="flex items-start gap-4 min-w-0">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-sm">
               <DynamicIcon name={tool.iconName} className="h-6 w-6" />
             </div>
             <div className="min-w-0">
@@ -100,7 +111,7 @@ export function ToolShell({ tool, onBack, onSelectCategory, children }: ToolShel
         </div>
 
         {/* Topic Cartoon Instructor Guide */}
-        <div className="mt-5 flex items-start gap-3.5 rounded-lg bg-slate-50 p-3.5 dark:bg-slate-950/80">
+        <div className="mt-5 flex items-start gap-3.5 rounded-lg border border-slate-200/60 bg-slate-50/70 p-3.5 dark:border-white/10 dark:bg-slate-950/55">
           <TopicCartoonMascot categoryId={tool.category} size="sm" />
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2">

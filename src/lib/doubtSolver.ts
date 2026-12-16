@@ -183,6 +183,64 @@ function tryFaqAndKnowledge(q: string, lang: Language): DoubtAnswer | null {
     };
   }
 
+  // Period Tracker & Reminder routing
+  if (
+    lower.includes('period') ||
+    lower.includes('menstrual') ||
+    lower.includes('cycle tracker') ||
+    lower.includes('மாதவிடாய்')
+  ) {
+    return {
+      text:
+        lang === 'ta'
+          ? 'EverydayHub-இன் தனிப்பட்ட மாதவிடாய் சுழற்சி & நினைவூட்டல் கருவியில் உங்கள் கடைசி தொடக்கத் தேதியையும் சுழற்சி நீளத்தையும் உள்ளிட்டு மதிப்பீட்டு நாட்களையும் நினைவூட்டலையும் பார்க்கலாம். எல்லாத் தகவல்களும் உங்கள் உலாவியில் மட்டுமே சேமிக்கப்படும் (மருத்துவ ஆலோசனை அல்ல).'
+          : 'You can use EverydayHub’s private Period Tracker & Reminder to log period dates locally on your device, see estimated upcoming dates on a monthly calendar, and configure optional browser reminders. Estimates are not medical advice.',
+      suggestedTools: ['period-tracker'],
+      sourceLabel: lang === 'ta' ? 'மாதவிடாய் சுழற்சி & நினைவூட்டல்' : 'Period Tracker & Reminder',
+    };
+  }
+
+  // GPS Location & Tracking Agent / Phone Number Lookup routing
+  if (
+    lower.includes('gps') ||
+    lower.includes('tracking agent') ||
+    lower.includes('live location') ||
+    lower.includes('phone number') ||
+    lower.includes('mobile number') ||
+    lower.includes('தொலைபேசி') ||
+    lower.includes('இருப்பிடம்')
+  ) {
+    return {
+      text:
+        lang === 'ta'
+          ? 'உங்கள் சாதனத்தின் நேரலை GPS இடத்தைக் கண்காணிக்க GPS இருப்பிடம் & கண்காணிப்பு முகவரைப் பயன்படுத்தலாம். தொலைபேசி எண்ணின் நாடு/வட்ட விவரங்கள் மற்றும் சம்மத Check-In இடத்தைப் பார்க்க தொலைபேசி எண் தேடல் கருவியைத் திறக்கவும் (உரிமையாளர் சம்மதமின்றி பிறரது நேரலை GPS-ஐ கண்காணிக்க முடியாது).'
+          : 'Use GPS Location & Tracking Agent to monitor your own device GPS trail on Google Maps with GPX/CSV export, or open Phone Number Lookup & Tracker for number region metadata and consented check-in plotting (silent tracking of other people’s phones is not possible).',
+      suggestedTools: ['gps-tracking-agent', 'phone-number-tracker'],
+      sourceLabel: lang === 'ta' ? 'இருப்பிடம் & எண் கருவிகள்' : 'GPS & Phone Tools',
+    };
+  }
+
+  // Quick Place Distance & Route queries
+  if (
+    lower.includes('how far') ||
+    lower.includes('how long') ||
+    lower.includes('distance to') ||
+    lower.includes('directions') ||
+    lower.includes('travel time') ||
+    lower.includes('route to') ||
+    lower.includes('தூரம்') ||
+    lower.includes('பயண நேரம்')
+  ) {
+    return {
+      text:
+        lang === 'ta'
+          ? 'எந்த இடத்திற்கும் செல்லும் தூரத்தையும் பயண நேரத்தையும் உடனே பார்க்க, கீழே உள்ள இடத்திற்கான தூரம் & நேரக் கணிப்பான் (Google Maps) கருவியைத் திறக்கவும்.'
+          : 'Open the Quick Place Distance Finder below to enter any destination place and instantly see distance and travel time on Google Maps.',
+      suggestedTools: ['quick-place-distance', 'gps-tracking-agent'],
+      sourceLabel: lang === 'ta' ? 'Google Maps தூரக் கணிப்பான்' : 'Quick Place Distance',
+    };
+  }
+
   return null;
 }
 
